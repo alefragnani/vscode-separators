@@ -19,6 +19,7 @@
     "separators.configuration.aboveComments.rules.rules.multiLine.start.description": "Specifies the glob pattern to match multi line comments start",
     "separators.configuration.aboveComments.rules.rules.multiLine.end.description": "Specifies the glob pattern to match multi line comments end",
     "separators.configuration.minimumLineCount.description": "Specifies the minimum number of lines that a symbol must have to draw separators",
+    "separators.configuration.indentSeparators.description": "Start separators at the first non-whitespace character and end them at the end of the line",
     "separators.configuration.highlightActiveSeparator.description": "Controls whether the separator line of the symbol that contains the cursor should be highlighted",
     "separators.configuration.functions.ignoreCallbackInline.description": "Controls whether callback/inline Functions should be ignored",
     "separators.configuration.maxDepth.description": "Indicates the maximum depth (level) which the separators should be rendered. Any value below 1 means there is no limit.",

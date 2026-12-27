@@ -19,6 +19,7 @@
 	"separators.configuration.aboveComments.rules.rules.multiLine.start.description": "指定匹配多行注释头的规则",
 	"separators.configuration.aboveComments.rules.rules.multiLine.end.description": "指定匹配多行注释尾的规则",
 	"separators.configuration.minimumLineCount.description": "指定需要绘制分割线符号所需要的最低长度",
+	"separators.configuration.indentSeparators.description": "从第一个非空白字符开始绘制分隔线，直到行尾",
 	"separators.configuration.highlightActiveSeparator.description": "控制是否应高亮显示包含光标的符号的分隔线",
 	"separators.configuration.functions.ignoreCallbackInline.description": "是否忽略回调或行内函数",
 	"separators.configuration.maxDepth.description": "指定可绘制分割线的最大缩进深度。低于1的值表示无限制",
