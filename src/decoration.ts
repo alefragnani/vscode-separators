@@ -18,10 +18,10 @@ export interface TextEditorDecorationTypePair {
 }
 
 function createTopLineDecoration(
-    borderColor: string | ThemeColor, borderWidth: string, borderStyle: string
+    borderColor: string | ThemeColor, borderWidth: string, borderStyle: string, isWholeLine: boolean
 ): TextEditorDecorationType {
     const decorationOptions: DecorationRenderOptions = {
-        isWholeLine: true,
+        isWholeLine,
         borderWidth: `${borderWidth} 0 0 0`,
         borderStyle: `${borderStyle}`,
         borderColor: borderColor
@@ -31,10 +31,10 @@ function createTopLineDecoration(
 }
 
 function createBottomLineDecoration(
-    borderColor: string | ThemeColor, borderWidth: string, borderStyle: string
+    borderColor: string | ThemeColor, borderWidth: string, borderStyle: string, isWholeLine: boolean
 ): TextEditorDecorationType {
     const decorationOptions: DecorationRenderOptions = {
-        isWholeLine: true,
+        isWholeLine,
         borderWidth: `0 0 ${borderWidth} 0`,
         borderStyle: `${borderStyle}`,
         borderColor: borderColor
@@ -69,12 +69,13 @@ export function createTextEditorDecoration(symbolKind: string): TextEditorDecora
     const activeBorderColor = getActiveBorderColor(symbolKind);
     const borderWidth = workspace.getConfiguration("separators").get(`${symbolKind}.borderWidth`, 1);
     const borderStyle = workspace.getConfiguration("separators").get(`${symbolKind}.borderStyle`, "solid");
+    const isWholeLine = !workspace.getConfiguration("separators").get<boolean>("indentSeparators", false);
 
     return { 
-        above: createTopLineDecoration(borderColor, `${borderWidth}px`, borderStyle),
-        below: createBottomLineDecoration(borderColor, `${borderWidth}px`, borderStyle),
-        activeAbove: createTopLineDecoration(activeBorderColor, `${borderWidth}px`, borderStyle),
-        activeBelow: createBottomLineDecoration(activeBorderColor, `${borderWidth}px`, borderStyle)
+        above: createTopLineDecoration(borderColor, `${borderWidth}px`, borderStyle, isWholeLine),
+        below: createBottomLineDecoration(borderColor, `${borderWidth}px`, borderStyle, isWholeLine),
+        activeAbove: createTopLineDecoration(activeBorderColor, `${borderWidth}px`, borderStyle, isWholeLine),
+        activeBelow: createBottomLineDecoration(activeBorderColor, `${borderWidth}px`, borderStyle, isWholeLine)
     }
 }
 
@@ -93,6 +94,14 @@ export function clearAllDecorations(symbolsDecorationsType: Map<string, TextEdit
     });
 }
 
+function separatorRange(editor: TextEditor, line: number, indent: boolean): Range {
+    if (!indent || line >= editor.document.lineCount) {
+        return new Range(line, 0, line, 0);
+    }
+    const textLine = editor.document.lineAt(line);
+    return new Range(line, textLine.firstNonWhitespaceCharacterIndex, line, textLine.text.length);
+}
+
 export async function updateDecorationsInActiveEditor(activeEditor: TextEditor | undefined,
     symbols: SeparatorSymbol[],
     decorationType: TextEditorDecorationTypePair): Promise<number[]> {
@@ -108,6 +117,7 @@ export async function updateDecorationsInActiveEditor(activeEditor: TextEditor |
     }
 
     const location = workspace.getConfiguration("separators").get<string>("location", Location.aboveTheSymbol);
+    const indent = workspace.getConfiguration("separators").get<boolean>("indentSeparators", false);
     const minimumLineCount = workspace.getConfiguration("separators", window.activeTextEditor?.document).get<number>("minimumLineCount", 0);
 
     const rangesAbove: Range[] = [];
@@ -123,12 +133,12 @@ export async function updateDecorationsInActiveEditor(activeEditor: TextEditor |
         
         if (shouldHaveSeparatorAbove(location)) {
             const topLine = await shiftTopLineAboveComment(activeEditor, element, elementAbove);
-            const decorationAbove = new Range(topLine, 0, topLine, 0);
+            const decorationAbove = separatorRange(activeEditor, topLine, indent);
             rangesAbove.push(decorationAbove);
         }
         
         if (shouldHaveSeparatorBelow(location)) {
-            const decorationBelow = new Range(element.endLine, 0, element.endLine, 0);
+            const decorationBelow = separatorRange(activeEditor, element.endLine, indent);
             rangesBelow.push(decorationBelow);
         }
     }
@@ -167,6 +177,7 @@ export async function updateActiveDecorations(
     }
 
     const location = separatorsConfig.get<string>("location", Location.aboveTheSymbol);
+    const indent = separatorsConfig.get<boolean>("indentSeparators", false);
     const minimumLineCount = separatorsConfig.get<number>("minimumLineCount", 0);
 
     // Find the innermost symbol containing the cursor
@@ -196,11 +207,11 @@ export async function updateActiveDecorations(
     if (shouldHaveSeparatorAbove(location)) {
         const elementAbove = activeSymbolIndex === 0 ? undefined : symbols[activeSymbolIndex - 1];
         const topLine = await shiftTopLineAboveComment(activeEditor, activeSymbol, elementAbove);
-        activeRangesAbove.push(new Range(topLine, 0, topLine, 0));
+        activeRangesAbove.push(separatorRange(activeEditor, topLine, indent));
     }
 
     if (shouldHaveSeparatorBelow(location)) {
-        activeRangesBelow.push(new Range(activeSymbol.endLine, 0, activeSymbol.endLine, 0));
+        activeRangesBelow.push(separatorRange(activeEditor, activeSymbol.endLine, indent));
     }
 
     activeEditor.setDecorations(decorationType.activeAbove, activeRangesAbove);

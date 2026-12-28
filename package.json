@@ -269,6 +269,11 @@
                         "description": "%separators.configuration.minimumLineCount.description%",
                         "scope": "language-overridable"
                     },
+                    "separators.indentSeparators": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "%separators.configuration.indentSeparators.description%"
+                    },
                     "separators.highlightActiveSeparator": {
                         "type": "boolean",
                         "default": false,

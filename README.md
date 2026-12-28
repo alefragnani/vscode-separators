@@ -99,6 +99,11 @@ You can customize the appearance of each kind of Symbol.
     }
 ```
 
+* Draw separators from the first non-whitespace character to the end of the decorated line. This follows indentation, including tabs. Leave it off for full-width separators _(default is `false`)_.
+```json
+    "separators.indentSeparators": true
+```
+
 * Controls whether the separator line of the symbol that contains the cursor should be highlighted _(default is `false`)_
 ```json
     "separators.highlightActiveSeparator": true

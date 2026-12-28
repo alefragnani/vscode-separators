@@ -19,6 +19,7 @@
     "separators.configuration.aboveComments.rules.rules.multiLine.start.description": "Çoxsətirli şərhlərin başlanğıcını uyğunlaşdırmaq üçün əvəzləyici simvollu şablonu müəyyən edir",
     "separators.configuration.aboveComments.rules.rules.multiLine.end.description": "Çoxsətirli şərhlərin sonunu uyğunlaşdırmaq üçün əvəzləyici simvollu şablonu müəyyən edir",
     "separators.configuration.minimumLineCount.description": "Ayırıcıların çəkilməsi üçün simvolun malik olmalı olduğu minimum sətir sayını müəyyən edir",
+    "separators.configuration.indentSeparators.description": "Ayırıcıları ilk boşluq olmayan simvoldan başladın və sətrin sonunda bitirin",
     "separators.configuration.highlightActiveSeparator.description": "Kursorun yerləşdiyi simvolun ayırıcı xəttinin vurğulanıb-vurğulanmayacağını idarə edir",
     "separators.configuration.functions.ignoreCallbackInline.description": "Geri çağırış/sətirdaxili funksiyaların nəzərə alınıb-alınmayacağını idarə edir",
     "separators.configuration.maxDepth.description": "Ayırıcıların göstəriləcəyi maksimum dərinliyi (səviyyəni) göstərir. 1-dən kiçik istənilən dəyər məhdudiyyətin olmadığını bildirir.",
